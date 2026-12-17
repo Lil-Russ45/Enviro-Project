@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script nonce="F11u04/ZClRvD7hhmnl6Ew" src="https://mail-attachment.googleusercontent.com/__DLD__14b63a7df51e4158ddb0c45b50db65ada50f5b6778cb0d826f0b337d2465566c/resources/setup.js"></script><script nonce="wmB8a84OC/d6zRgtXn3B2A" src="https://mail-attachment.googleusercontent.com/__DLD__14b63a7df51e4158ddb0c45b50db65ada50f5b6778cb0d826f0b337d2465566c/resources/frontend.min.js" server="https://localhost:49162" id="__dld-frontend__" async defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Almond Road Trip: California to North Carolina</title>
+  <style>
+    /* Design tokens & forest/emerald green palette matching ArcGIS StoryMap */
+    :root {
+      --bg: #ecfdf5;
+      --card: #ffffff;
+      --text: #064e3b;
+      --muted: #3f6255;
+      --border: #a7f3d0;
+      --farm: #047857;
+      --farm-bg: #d1fae5;
+      --truck: #059669;
+      --truck-bg: #a7f3d0;
+      --nc: #065f46;
+      --nc-bg: #d1fae5;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .widget {
+      width: 100%;
+      max-width: 780px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 26px rgba(6, 78, 59, 0.08);
+      padding: 24px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--farm-bg);
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #064e3b;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .unit-toggle {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: #ecfdf5;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .unit-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #047857;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .unit-btn.active {
+      background: #064e3b;
+      color: #ecfdf5;
+      box-shadow: 0 1px 4px rgba(6, 78, 59, 0.18);
+    }
+
+    /* Visual Route Map Box */
+    .route-stage {
+      background: linear-gradient(180deg, #d1fae5 0%, #ecfdf5 100%);
+      border: 1px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 16px 16px 12px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .route-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .stop-node {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .stop-node:hover circle {
+      stroke-width: 4;
+    }
+
+    /* Slider & Controls */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      background: #ecfdf5;
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 12px;
+    }
+
+    .play-btn {
+      background: #064e3b;
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .play-btn:hover {
+      background: #047857;
+    }
+
+    .slider-wrap {
+      flex: 1;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #047857;
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Checkpoint Story Card */
+    .story-card {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .story-card.transit {
+      background: #d1fae5;
+      border-color: #6ee7b7;
+    }
+
+    .story-card.arrived {
+      background: #ecfdf5;
+      border: 2px solid #10b981;
+    }
+
+    .story-icon {
+      font-size: 1.6rem;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    .story-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin-bottom: 2px;
+      color: #064e3b;
+    }
+
+    .story-text {
+      font-size: 0.86rem;
+      color: #134e4a;
+    }
+
+    /* Carbon Breakdown Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fafffd;
+    }
+
+    .metric-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #064e3b;
+    }
+
+    .metric-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Stacked Carbon Bar */
+    .carbon-bar-box {
+      background: #ecfdf5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #064e3b;
+      margin-bottom: 8px;
+    }
+
+    .stacked-track {
+      height: 16px;
+      background: #d1fae5;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 10px;
+      border: 1px solid #a7f3d0;
+    }
+
+    .seg-farm {
+      background: #064e3b;
+      height: 100%;
+      transition: width 0.2s ease;
+    }
+
+    .seg-truck {
+      background: #10b981;
+      height: 100%;
+      transition: width 0.2s ease;
+    }
+
+    .legend-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .ai-compare {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #6ee7b7;
+      font-size: 0.85rem;
+      color: #064e3b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ai-pill {
+      background: #047857;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+
+    .footnote {
+      margin-top: 12px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="widget">
+    <header>
+      <div>
+        <span class="tag">Supply Chain &amp; Carbon Tracker</span>
+        <h1>The 2,500-Mile Almond Road Trip</h1>
+        <p class="subtitle">Drag the truck or click any stop along I-40 to track carbon emissions from California to North Carolina.</p>
+      </div>
+      <!-- Scale selector buttons for Full Truck, 1 lb Bag, and 1 Almond -->
+      <div class="unit-toggle" role="group" aria-label="Unit scale">
+        <button class="unit-btn active" id="btnTruck" onclick="setScale('truck')">Full Truck (44,000 lbs)</button>
+        <button class="unit-btn" id="btnBag" onclick="setScale('bag')">1 lb Bag</button>
+        <button class="unit-btn" id="btnSingle" onclick="setScale('single')">1 Almond</button>
+      </div>
+    </header>
+
+    <!-- Stylized Cross-Country Route SVG -->
+    <div class="route-stage">
+      <svg class="route-svg" viewBox="0 0 720 155" aria-label="Route from Fresno, CA to Raleigh, NC">
+        <line x1="55" y1="95" x2="665" y2="95" stroke="#a7f3d0" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 8" />
+        <line id="activePath" x1="55" y1="95" x2="55" y2="95" stroke="#047857" stroke-width="6" stroke-linecap="round" />
+
+        <!-- Stop 1: Fresno, CA -->
+        <g class="stop-node" onclick="jumpTo(0)">
+          <circle cx="55" cy="95" r="9" fill="#064e3b" stroke="#ffffff" stroke-width="2.5" />
+          <text x="55" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#064e3b">Fresno, CA</text>
+          <text x="55" y="136" text-anchor="middle" font-size="9.5" fill="#3f6255">Orchard (0 mi)</text>
+        </g>
+
+        <!-- Stop 2: Flagstaff, AZ -->
+        <g class="stop-node" onclick="jumpTo(650)">
+          <circle cx="213" cy="95" r="7" fill="#ffffff" stroke="#047857" stroke-width="2.5" />
+          <text x="213" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Flagstaff, AZ</text>
+          <text x="213" y="136" text-anchor="middle" font-size="9.5" fill="#3f6255">650 mi</text>
+        </g>
+
+        <!-- Stop 3: Amarillo, TX -->
+        <g class="stop-node" onclick="jumpTo(1250)">
+          <circle cx="360" cy="95" r="7" fill="#ffffff" stroke="#047857" stroke-width="2.5" />
+          <text x="360" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Amarillo, TX</text>
+          <text x="360" y="136" text-anchor="middle" font-size="9.5" fill="#3f6255">1,250 mi</text>
+        </g>
+
+        <!-- Stop 4: Knoxville, TN -->
+        <g class="stop-node" onclick="jumpTo(2150)">
+          <circle cx="580" cy="95" r="7" fill="#ffffff" stroke="#047857" stroke-width="2.5" />
+          <text x="580" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Knoxville, TN</text>
+          <text x="580" y="136" text-anchor="middle" font-size="9.5" fill="#3f6255">2,150 mi</text>
+        </g>
+
+        <!-- Stop 5: Raleigh/Durham, NC -->
+        <g class="stop-node" onclick="jumpTo(2500)">
+          <circle cx="665" cy="95" r="9" fill="#10b981" stroke="#ffffff" stroke-width="2.5" />
+          <text x="665" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#064e3b">NC Grocery</text>
+          <text x="665" y="136" text-anchor="middle" font-size="9.5" fill="#3f6255">2,500 mi</text>
+        </g>
+
+        <!-- Animated Semi-Truck Marker -->
+        <g id="truckGroup" transform="translate(55, 62)">
+          <rect x="-24" y="-18" width="48" height="22" rx="6" fill="#064e3b" />
+          <text id="truckMileBadge" x="0" y="-4" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">0 mi</text>
+          <text x="0" y="21" text-anchor="middle" font-size="22">🚛</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Slider & Auto-Drive Controls -->
+    <div class="controls-bar">
+      <button class="play-btn" id="playBtn" onclick="togglePlay()">▶ Drive Step-by-Step</button>
+      <div class="slider-wrap">
+        <input type="range" id="mileSlider" min="0" max="2500" step="10" value="0" />
+        <div class="slider-labels">
+          <span>Start: Central Valley, CA</span>
+          <span>I-40 Freight Corridor</span>
+          <span>Arrive: North Carolina</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Checkpoint Explanation Card -->
+    <div class="story-card" id="storyCard">
+      <div class="story-icon" id="storyIcon">🌱</div>
+      <div>
+        <div class="story-title" id="storyTitle">Stop 1: Fresno Orchard, CA (0–250 mi)</div>
+        <div class="story-text" id="storyText">
+          A full semi-truck leaves California carrying ~44,000 lbs of shelled almonds (about 16.6 million kernels). Even before the engine starts, farming and hulling already account for over 90% of the total carbon footprint.
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Key Carbon Metric Boxes -->
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <div class="metric-label">1. California Farming</div>
+        <div class="metric-val" style="color: #064e3b;" id="farmVal">56.3 t</div>
+        <div class="metric-sub" id="farmSub">Fixed orchard &amp; hulling CO₂e</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">2. I-40 Truck Freight</div>
+        <div class="metric-val" style="color: #047857;" id="truckVal">0 kg</div>
+        <div class="metric-sub" id="truckSub">0 of 2,500 miles driven</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Total Carbon Footprint</div>
+        <div class="metric-val" style="color: #065f46;" id="totalVal">56.3 t</div>
+        <div class="metric-sub" id="totalSub">CO₂ equivalent (CO₂e)</div>
+      </div>
+    </div>
+
+    <!-- Visual Split Bar + AI Comparison -->
+    <div class="carbon-bar-box">
+      <div class="bar-header">
+        <span>Where the Carbon Comes From</span>
+        <span id="splitPctText">100% Farming · 0% Shipping</span>
+      </div>
+      <div class="stacked-track">
+        <div class="seg-farm" id="segFarm" style="width: 100%;"></div>
+        <div class="seg-truck" id="segTruck" style="width: 0%;"></div>
+      </div>
+      <div class="legend-row">
+        <span><span class="dot" style="background: #064e3b;"></span>Orchard Growth &amp; Processing</span>
+        <span><span class="dot" style="background: #10b981;"></span>Cross-Country Diesel Semi-Truck</span>
+      </div>
+
+      <div class="ai-compare">
+        <span><strong>AI Comparison:</strong> That carbon footprint equals running</span>
+        <span class="ai-pill" id="aiEquivText">~18.8 million AI prompts</span>
+      </div>
+    </div>
+
+    <div class="footnote">
+      <strong>Data Basis:</strong> Full shelled almond truckload = 44,000 lbs (880 × 50 lb cartons / ~16.6M almonds). California cradle-to-gate emissions ≈ 1,280 g CO₂e/lb (~56.3 metric tons per truckload). Long-haul semi-truck diesel emissions ≈ 1,700 g CO₂/mile (~4.25 metric tons for the 2,500-mile I-40 trip). Standard LLM text query ≈ 3 g CO₂e.
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Carbon & payload constants
+      const BAG_FARM_G = 1280;            // grams CO2e per 1 lb bag
+      const BAG_TRUCK_MAX_G = 230;        // grams CO2e per 1 lb bag (per-ton-mile share)
+      const FULL_TRUCK_LBS = 44000;       // 44,000 lbs shelled almonds on a standard truck
+      const FULL_TRUCK_FARM_KG = 56320;   // 56,320 kg (56.32 metric tons) CO2e
+      const FULL_TRUCK_DRIVE_KG = 4250;   // 2,500 mi * 1.7 kg CO2/mi = 4,250 kg CO2
+      const ALMONDS_PER_LB = 378;         // ~1.2g per kernel
+      const AI_QUERY_G = 3.0;             // ~3g CO2e per standard AI prompt
+      const MAX_MILES = 2500;
+
+      let currentScale = "truck"; // 'truck', 'bag', or 'single'
+      let playInterval = null;
+
+      const slider = document.getElementById("mileSlider");
+      const activePath = document.getElementById("activePath");
+      const truckGroup = document.getElementById("truckGroup");
+      const truckMileBadge = document.getElementById("truckMileBadge");
+
+      // Route checkpoint descriptions
+      const stops = [
+        {
+          maxMile: 250,
+          style: "",
+          icon: "🌱",
+          title: "Stop 1: Fresno Orchard, CA (0–250 mi)",
+          text: "A full semi-truck leaves California carrying ~44,000 lbs of shelled almonds (about 16.6 million kernels). Even before the engine starts, farming and hulling already account for over 90% of the total carbon footprint."
+        },
+        {
+          maxMile: 950,
+          style: "transit",
+          icon: "🏜️",
+          title: "Stop 2: Climbing the Mojave & Flagstaff, AZ (~650 mi)",
+          text: "Crossing the Colorado River into Arizona: heavy-duty diesel semi-trucks climb over 7,000 feet in elevation along I-40, burning extra fuel on steep mountain grades."
+        },
+        {
+          maxMile: 1700,
+          style: "transit",
+          icon: "🛣️",
+          title: "Stop 3: Halfway Across the Plains in Amarillo, TX (~1,250 mi)",
+          text: "At the halfway mark, the truck has emitted ~2.1 metric tons of CO₂ from diesel combustion alone—adding steady exhaust and NOx emissions along major interstate corridors."
+        },
+        {
+          maxMile: 2350,
+          style: "transit",
+          icon: "⛰️",
+          title: "Stop 4: Crossing the Appalachians via Knoxville, TN (~2,150 mi)",
+          text: "Entering the Southeast along I-40 East: diesel particulate emissions affect air quality in freight corridors leading into western North Carolina."
+        },
+        {
+          maxMile: 2500,
+          style: "arrived",
+          icon: "🛒",
+          title: "Final Stop: North Carolina Grocery Shelf (2,500 mi)",
+          text: "Journey complete! The 2,500-mile drive produced ~4.25 metric tons of CO₂ from the semi-truck—small compared to the ~56.3 metric tons from growing those 44,000 lbs of almonds in California."
+        }
+      ];
+
+      // Switch between Full Truck, 1 lb Bag, and 1 Almond
+      window.setScale = function (scale) {
+        currentScale = scale;
+        document.getElementById("btnTruck").classList.toggle("active", scale === "truck");
+        document.getElementById("btnBag").classList.toggle("active", scale === "bag");
+        document.getElementById("btnSingle").classList.toggle("active", scale === "single");
+        updateUI();
+      };
+
+      // Jump directly to a checkpoint mile marker
+      window.jumpTo = function (miles) {
+        stopPlay();
+        slider.value = miles;
+        updateUI();
+      };
+
+      // Toggle automated step-by-step drive along I-40
+      window.togglePlay = function () {
+        if (playInterval) {
+          stopPlay();
+          return;
+        }
+        if (parseInt(slider.value, 10) >= MAX_MILES) {
+          slider.value = 0;
+        }
+        document.getElementById("playBtn").textContent = "⏸ Pause";
+        playInterval = setInterval(() => {
+          let next = parseInt(slider.value, 10) + 25;
+          if (next >= MAX_MILES) {
+            next = MAX_MILES;
+            slider.value = next;
+            updateUI();
+            stopPlay();
+          } else {
+            slider.value = next;
+            updateUI();
+          }
+        }, 30);
+      };
+
+      function stopPlay() {
+        if (playInterval) {
+          clearInterval(playInterval);
+          playInterval = null;
+        }
+        document.getElementById("playBtn").textContent = "▶ Drive Step-by-Step";
+      }
+
+      // Recalculate and render all visual indicators for the current mileage
+      function updateUI() {
+        try {
+          const miles = parseInt(slider.value, 10);
+          const progress = miles / MAX_MILES;
+
+          // Position truck & progress line along SVG path (x: 55 to 665)
+          const currentX = 55 + progress * (665 - 55);
+          activePath.setAttribute("x2", currentX.toFixed(1));
+          truckGroup.setAttribute("transform", `translate(${currentX.toFixed(1)}, 62)`);
+          truckMileBadge.textContent = miles.toLocaleString() + " mi";
+
+          // Update active checkpoint story card
+          const currentStop = stops.find(s => miles <= s.maxMile) || stops[stops.length - 1];
+          const storyCard = document.getElementById("storyCard");
+          storyCard.className = "story-card " + currentStop.style;
+          document.getElementById("storyIcon").textContent = currentStop.icon;
+          document.getElementById("storyTitle").textContent = currentStop.title;
+          document.getElementById("storyText").textContent = currentStop.text;
+
+          // Compute farm vs. shipping carbon in grams
+          let farmG, truckG, totalG;
+          if (currentScale === "truck") {
+            const farmKg = FULL_TRUCK_FARM_KG;
+            const truckKg = FULL_TRUCK_DRIVE_KG * progress;
+            const totalKg = farmKg + truckKg;
+            farmG = farmKg * 1000;
+            truckG = truckKg * 1000;
+            totalG = totalKg * 1000;
+
+            document.getElementById("farmVal").textContent = (farmKg / 1000).toFixed(1) + " t";
+            document.getElementById("truckVal").textContent = truckKg >= 1000
+              ? (truckKg / 1000).toFixed(2) + " t"
+              : Math.round(truckKg).toLocaleString() + " kg";
+            document.getElementById("totalVal").textContent = (totalKg / 1000).toFixed(1) + " t";
+            document.getElementById("farmSub").textContent = `${FULL_TRUCK_LBS.toLocaleString()} lbs (~16.6M almonds)`;
+            document.getElementById("totalSub").textContent = "Metric tons CO₂e (entire truck)";
+          } else {
+            const divisor = currentScale === "single" ? ALMONDS_PER_LB : 1;
+            farmG = BAG_FARM_G / divisor;
+            truckG = (BAG_TRUCK_MAX_G * progress) / divisor;
+            totalG = farmG + truckG;
+
+            const fmt = (v) => currentScale === "single" ? v.toFixed(2) + " g" : Math.round(v).toLocaleString() + " g";
+            document.getElementById("farmVal").textContent = fmt(farmG);
+            document.getElementById("truckVal").textContent = fmt(truckG);
+            document.getElementById("totalVal").textContent = fmt(totalG);
+            document.getElementById("farmSub").textContent = "Fixed orchard & hulling CO₂e";
+            document.getElementById("totalSub").textContent = "CO₂ equivalent (CO₂e)";
+          }
+
+          document.getElementById("truckSub").textContent = `${miles.toLocaleString()} of 2,500 miles driven`;
+
+          // Update stacked percentage bar
+          const farmPct = Math.round((farmG / totalG) * 100);
+          const truckPct = 100 - farmPct;
+          document.getElementById("segFarm").style.width = farmPct + "%";
+          document.getElementById("segTruck").style.width = truckPct + "%";
+          document.getElementById("splitPctText").textContent = `${farmPct}% Farming · ${truckPct}% Shipping`;
+
+          // Update AI prompt equivalency badge
+          const aiCount = totalG / AI_QUERY_G;
+          let aiText = "";
+          if (currentScale === "truck") {
+            aiText = `~${(aiCount / 1000000).toFixed(1)} million AI prompts`;
+          } else if (currentScale === "single") {
+            aiText = `~${aiCount.toFixed(1)} AI chatbot prompts`;
+          } else {
+            aiText = `~${Math.round(aiCount).toLocaleString()} AI chatbot prompts`;
+          }
+          document.getElementById("aiEquivText").textContent = aiText;
+        } catch (err) {
+          console.error("Error updating road trip UI:", err);
+        }
+      }
+
+      slider.addEventListener("input", () => {
+        stopPlay();
+        updateUI();
+      });
+
+      // Initialize on load
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
