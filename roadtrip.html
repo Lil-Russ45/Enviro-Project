@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script nonce="swmm+4nqceLTMdV+6HmYxA" src="https://mail-attachment.googleusercontent.com/__DLD__14b63a7df51e4158ddb0c45b50db65ada50f5b6778cb0d826f0b337d2465566c/resources/setup.js"></script><script nonce="ocjF2nnimlZ4nYwD6AOcLQ" src="https://mail-attachment.googleusercontent.com/__DLD__14b63a7df51e4158ddb0c45b50db65ada50f5b6778cb0d826f0b337d2465566c/resources/frontend.min.js" server="https://localhost:49162" id="__dld-frontend__" async defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almond Road Trip: California to North Carolina</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts: Inter & Merriweather -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        cream: '#faf8f5',
+                        forest: {
+                            50: '#f1f7f3',
+                            100: '#dcece2',
+                            500: '#2d6a4f',
+                            600: '#1b4332',
+                            700: '#133124',
+                        },
+                        freight: {
+                            100: '#fef3c7',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Range Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 10px;
+            border-radius: 999px;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #1b4332;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.28);
+            cursor: pointer;
+            transition: transform 0.12s ease;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #1b4332;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.28);
+            cursor: pointer;
+            transition: transform 0.12s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+
+        /* Smooth SVG marker movement */
+        #truck-marker {
+            transition: transform 0.15s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-cream text-slate-800 antialiased p-2 sm:p-4">
+
+    <main class="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+        
+        <!-- Header & Unit Toggle -->
+        <header class="bg-forest-600 text-white px-5 py-4 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+                <div class="text-[11px] font-bold uppercase tracking-widest text-emerald-200 mb-0.5">
+                    2,500-Mile Supply Chain Tracker
+                </div>
+                <h1 class="font-serif text-lg sm:text-xl font-bold leading-snug">
+                    Almond Road Trip: California to North Carolina
+                </h1>
+            </div>
+
+            <!-- Serving Size Toggle -->
+            <div class="inline-flex bg-forest-700/90 p-1 rounded-xl border border-forest-500/40 self-start sm:self-auto" role="group" aria-label="Select portion size">
+                <button 
+                    id="btn-unit-lb" 
+                    type="button"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-700 shadow-2xs transition-all cursor-pointer"
+                >
+                    1 lb Bag (454g)
+                </button>
+                <button 
+                    id="btn-unit-single" 
+                    type="button"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-100 hover:text-white transition-all cursor-pointer"
+                >
+                    1 Single Almond
+                </button>
+            </div>
+        </header>
+
+        <!-- Interactive Map Canvas -->
+        <section class="p-5 sm:p-7 space-y-5">
+            
+            <!-- Illustrated Route Map Container -->
+            <div class="relative bg-cream rounded-xl border border-slate-200/80 p-3 sm:p-4 overflow-hidden">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-1 px-1">
+                    <span class="flex items-center gap-1.5 text-forest-700">
+                        <span class="w-2 h-2 rounded-full bg-forest-500"></span> Fresno, CA (Orchard)
+                    </span>
+                    <span class="hidden sm:inline text-slate-400">Interstate 40 Eastbound Freight Corridor</span>
+                    <span class="flex items-center gap-1.5 text-freight-700">
+                        Raleigh / Durham, NC <span class="w-2 h-2 rounded-full bg-freight-500"></span>
+                    </span>
+                </div>
+
+                <!-- Clean Illustrated SVG Route -->
+                <svg id="route-svg" viewBox="0 0 760 215" class="w-full h-auto select-none" role="img" aria-label="Illustrated map showing the 2,500-mile truck route from Fresno, California to Raleigh-Durham, North Carolina">
+                    <!-- Subtle decorative terrain silhouettes -->
+                    <!-- Sierra Nevada / Rockies / Appalachians stylized hills -->
+                    <path d="M 45 145 L 85 95 L 125 145 Z" fill="#e6ece8" />
+                    <path d="M 100 145 L 135 105 L 170 145 Z" fill="#dce5df" />
+                    <path d="M 540 135 L 580 88 L 620 135 Z" fill="#e6ece8" />
+                    <path d="M 590 135 L 625 96 L 660 135 Z" fill="#dce5df" />
+
+                    <!-- Stylized U.S. Southern/Central Landmass Silhouette -->
+                    <path d="M 40 42 L 710 38 L 728 95 L 685 155 L 555 162 L 430 185 L 330 165 L 195 165 L 70 150 L 35 90 Z" 
+                          fill="#f2efe9" stroke="#e2ddd3" stroke-width="2" stroke-linejoin="round" />
+
+                    <!-- Subtle State Divider Lines -->
+                    <g stroke="#e2ddd3" stroke-width="1.2" stroke-dasharray="3 3" fill="none">
+                        <path d="M 155 42 L 155 155" /> <!-- CA/AZ -->
+                        <path d="M 285 40 L 285 165" /> <!-- AZ/NM -->
+                        <path d="M 425 40 L 425 178" /> <!-- TX/OK -->
+                        <path d="M 565 39 L 565 158" /> <!-- AR/TN -->
+                    </g>
+
+                    <!-- State Abbreviations (Watermarks) -->
+                    <g fill="#c2bcb0" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+                        <text x="95" y="75">CA</text>
+                        <text x="220" y="80">AZ / NM</text>
+                        <text x="355" y="92">TX / OK</text>
+                        <text x="495" y="85">AR / TN</text>
+                        <text x="645" y="76">NC</text>
+                    </g>
+
+                    <!-- Base Highway Track (Dashed) -->
+                    <path id="highway-bg" 
+                          d="M 85 128 C 165 142, 235 145, 315 135 C 395 125, 475 112, 560 105 C 615 100, 650 96, 680 94" 
+                          fill="none" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round" />
+                    
+                    <!-- Driven Highway Progress Line -->
+                    <path id="highway-progress" 
+                          d="M 85 128 C 165 142, 235 145, 315 135 C 395 125, 475 112, 560 105 C 615 100, 650 96, 680 94" 
+                          fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" />
+
+                    <!-- 5 Checkpoint Nodes -->
+                    <g id="checkpoints-group">
+                        <!-- Stop 1: 0 mi -->
+                        <g class="checkpoint-node cursor-pointer" data-miles="0" transform="translate(85, 128)">
+                            <circle r="9" fill="#ffffff" stroke="#1b4332" stroke-width="3" />
+                            <text y="24" text-anchor="middle" font-size="10" font-weight="700" fill="#1b4332">1. Fresno</text>
+                            <text y="35" text-anchor="middle" font-size="9" fill="#64748b">0 mi</text>
+                        </g>
+                        <!-- Stop 2: 600 mi -->
+                        <g class="checkpoint-node cursor-pointer" data-miles="600" transform="translate(230, 141)">
+                            <circle r="8" fill="#ffffff" stroke="#64748b" stroke-width="2.5" />
+                            <text y="23" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">2. Mojave/AZ</text>
+                            <text y="34" text-anchor="middle" font-size="9" fill="#64748b">600 mi</text>
+                        </g>
+                        <!-- Stop 3: 1,300 mi -->
+                        <g class="checkpoint-node cursor-pointer" data-miles="1300" transform="translate(390, 126)">
+                            <circle r="8" fill="#ffffff" stroke="#64748b" stroke-width="2.5" />
+                            <text y="23" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">3. TX Panhandle</text>
+                            <text y="34" text-anchor="middle" font-size="9" fill="#64748b">1,300 mi</text>
+                        </g>
+                        <!-- Stop 4: 2,000 mi -->
+                        <g class="checkpoint-node cursor-pointer" data-miles="2000" transform="translate(555, 105)">
+                            <circle r="8" fill="#ffffff" stroke="#64748b" stroke-width="2.5" />
+                            <text y="23" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">4. Appalachia</text>
+                            <text y="34" text-anchor="middle" font-size="9" fill="#64748b">2,000 mi</text>
+                        </g>
+                        <!-- Stop 5: 2,500 mi -->
+                        <g class="checkpoint-node cursor-pointer" data-miles="2500" transform="translate(680, 94)">
+                            <circle r="9" fill="#ffffff" stroke="#d97706" stroke-width="3" />
+                            <text y="23" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">5. NC Shelf</text>
+                            <text y="34" text-anchor="middle" font-size="9" fill="#64748b">2,500 mi</text>
+                        </g>
+                    </g>
+
+                    <!-- Animated Semi-Truck Marker -->
+                    <g id="truck-marker" transform="translate(85, 128)">
+                        <!-- Shadow -->
+                        <ellipse cx="0" cy="4" rx="16" ry="4" fill="rgba(15, 23, 42, 0.18)" />
+                        <!-- Trailer -->
+                        <rect x="-18" y="-16" width="22" height="14" rx="2.5" fill="#1b4332" stroke="#ffffff" stroke-width="1.5" />
+                        <!-- Almond badge on trailer -->
+                        <circle cx="-7" cy="-9" r="3" fill="#a7f3d0" />
+                        <!-- Cab -->
+                        <path d="M 4 -13 L 12 -13 L 15 -7 L 15 -2 L 4 -2 Z" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" />
+                        <!-- Windshield -->
+                        <path d="M 8 -11 L 11.5 -11 L 13 -7 L 8 -7 Z" fill="#e0f2fe" />
+                        <!-- Wheels -->
+                        <circle cx="-12" cy="-1" r="3.2" fill="#1e293b" stroke="#ffffff" stroke-width="1" />
+                        <circle cx="-3" cy="-1" r="3.2" fill="#1e293b" stroke="#ffffff" stroke-width="1" />
+                        <circle cx="10" cy="-1" r="3.2" fill="#1e293b" stroke="#ffffff" stroke-width="1" />
+                    </g>
+                </svg>
+
+                <!-- Slider & Step Controls -->
+                <div class="mt-2 pt-3 border-t border-slate-200/80 flex flex-col sm:flex-row items-center gap-3">
+                    <div class="w-full flex-1">
+                        <label for="mile-slider" class="sr-only">Miles driven from Fresno to North Carolina</label>
+                        <input type="range" id="mile-slider" min="0" max="2500" step="10" value="0">
+                    </div>
+                    <button 
+                        id="btn-next-stop" 
+                        type="button"
+                        class="w-full sm:w-auto shrink-0 px-4 py-2 bg-forest-600 hover:bg-forest-700 active:scale-[0.99] text-white text-xs font-semibold rounded-xl shadow-2xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                        <span id="btn-next-label">Drive Step-by-Step</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Current Stop Narrative Card -->
+            <div class="bg-forest-50/70 border border-forest-500/20 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2">
+                        <span id="stop-badge" class="px-2.5 py-0.5 bg-forest-600 text-white text-[11px] font-bold rounded-full">
+                            Stop 1 of 5
+                        </span>
+                        <span class="text-xs font-bold text-slate-500 tabular-nums">
+                            <span id="miles-display">0</span> / 2,500 miles driven
+                        </span>
+                    </div>
+                    <h2 id="stop-title" class="text-base font-bold text-slate-900">
+                        Fresno Orchard &amp; Hulling Plant (CA)
+                    </h2>
+                    <p id="stop-desc" class="text-xs text-slate-600 leading-relaxed">
+                        Before the truck even starts its engine, irrigating, fertilizing, harvesting, and hulling almonds in California's Central Valley accounts for ~85% of their total carbon footprint.
+                    </p>
+                </div>
+
+                <!-- Relatable Comparison Pill -->
+                <div class="shrink-0 bg-white border border-slate-200 rounded-xl px-4 py-3 text-left sm:text-right shadow-2xs">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Cumulative Footprint Equals</div>
+                    <div id="comparison-headline" class="text-sm font-bold text-forest-700 mt-0.5">
+                        ~156 Smartphone Charges
+                    </div>
+                    <div id="comparison-sub" class="text-[11px] text-slate-500">
+                        or ~711 AI chatbot prompts
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carbon Breakdown Bar & Metrics -->
+            <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Carbon Footprint (<span id="unit-label">per 1 lb bag</span>)</span>
+                        <div class="text-2xl sm:text-3xl font-bold text-slate-900 tabular-nums mt-0.5">
+                            <span id="total-co2">1,280</span> <span class="text-sm font-semibold text-slate-600">g CO₂e</span>
+                        </div>
+                    </div>
+
+                    <!-- Legend Pills -->
+                    <div class="flex flex-wrap gap-3 text-xs">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-xs bg-forest-500 inline-block"></span>
+                            <span class="text-slate-600">CA Farming: <strong id="farm-co2" class="text-slate-900 tabular-nums">1,280 g</strong></span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-xs bg-freight-500 inline-block"></span>
+                            <span class="text-slate-600">I-40 Truck: <strong id="truck-co2" class="text-freight-700 tabular-nums">0 g</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stacked Progress Bar -->
+                <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden flex p-0.5 border border-slate-200/80">
+                    <div id="bar-farm" class="h-full bg-forest-500 rounded-l-full transition-all duration-200" style="width: 100%"></div>
+                    <div id="bar-truck" class="h-full bg-freight-500 rounded-r-full transition-all duration-200" style="width: 0%"></div>
+                </div>
+
+                <div class="flex justify-between text-[11px] text-slate-500">
+                    <span>Farming &amp; Hulling (<span id="pct-farm">100%</span>)</span>
+                    <span>Cross-Country Diesel Freight (<span id="pct-truck">0%</span>)</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Compact Methodology Footer -->
+        <footer class="bg-slate-50 border-t border-slate-200/80 px-5 py-3 sm:px-7 text-[11px] text-slate-500 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <span><strong>Sources:</strong> Kendall et al. (2015) CA Almond LCA (2.82 kg CO₂e/kg) &amp; U.S. EPA SmartWay Freight (0.186 kg CO₂/ton-mi).</span>
+            <span class="text-slate-400">1 lb ≈ 378 almonds</span>
+        </footer>
+
+    </main>
+
+    <script>
+        (function() {
+            // --- Scientific Constants ---
+            const MAX_MILES = 2500;
+            const ALMONDS_PER_LB = 378; // ~1.2g per kernel (453.6g / 1.2g)
+            
+            // Carbon per 1 lb (454g) bag of almonds:
+            // Farming/hulling: 2.82 kg CO2e/kg * 0.4536 kg = ~1,280g CO2e
+            // Transport: 0.0005 tons * 2,500 miles * 0.186 kg CO2/ton-mile = ~232.5g (~230g CO2e)
+            const FARM_CO2_LB = 1280.0;
+            const TRUCK_CO2_LB_MAX = 230.0;
+
+            // Equivalency conversion factors:
+            // Smartphone full charge ≈ 8.2g CO2e (U.S. EPA)
+            // Single AI chatbot prompt ≈ 1.8g CO2e (regional grid average)
+            const CO2_PER_PHONE_CHARGE = 8.2;
+            const CO2_PER_AI_PROMPT = 1.8;
+
+            // 5 Story Checkpoints along I-40
+            const STOPS = [
+                {
+                    miles: 0,
+                    badge: 'Stop 1 of 5',
+                    title: 'Fresno Orchard & Hulling Plant (CA)',
+                    desc: 'Before the truck even starts its engine, irrigating, fertilizing, harvesting, and hulling almonds in California\'s Central Valley accounts for ~85% of their total carbon footprint.'
+                },
+                {
+                    miles: 600,
+                    badge: 'Stop 2 of 5',
+                    title: 'Mojave Desert & Arizona Crossing (I-40 East)',
+                    desc: 'Climbing out of California across the Mojave and northern Arizona plateau. Diesel semi-trucks burn roughly 1 gallon of fuel every 6.5 miles on steep desert grades.'
+                },
+                {
+                    miles: 1300,
+                    badge: 'Stop 3 of 5',
+                    title: 'Texas Panhandle Freight Corridor (Amarillo, TX)',
+                    desc: 'Halfway to North Carolina! Thousands of refrigerated and dry-van semis move California produce eastbound along the flat plains of I-40.'
+                },
+                {
+                    miles: 2000,
+                    badge: 'Stop 4 of 5',
+                    title: 'Tennessee & Appalachian Mountain Climb',
+                    desc: 'Crossing the Mississippi River and climbing through Knoxville toward the Blue Ridge Mountains—heavy freight climbs increase diesel fuel burn before entering western NC.'
+                },
+                {
+                    miles: 2500,
+                    badge: 'Stop 5 of 5',
+                    title: 'North Carolina Grocery Shelf (Raleigh / Durham)',
+                    desc: 'Journey complete! Cross-country diesel freight added ~230g CO₂e per 1 lb bag (+18% on top of farming), bringing the total footprint to 1,510g CO₂e.'
+                }
+            ];
+
+            // State
+            let isSingleAlmond = false;
+
+            // DOM Elements
+            const mileSlider = document.getElementById('mile-slider');
+            const btnNextStop = document.getElementById('btn-next-stop');
+            const btnNextLabel = document.getElementById('btn-next-label');
+            const btnUnitLb = document.getElementById('btn-unit-lb');
+            const btnUnitSingle = document.getElementById('btn-unit-single');
+
+            const highwayBg = document.getElementById('highway-bg');
+            const highwayProgress = document.getElementById('highway-progress');
+            const truckMarker = document.getElementById('truck-marker');
+            const checkpointNodes = document.querySelectorAll('.checkpoint-node');
+
+            const stopBadge = document.getElementById('stop-badge');
+            const milesDisplay = document.getElementById('miles-display');
+            const stopTitle = document.getElementById('stop-title');
+            const stopDesc = document.getElementById('stop-desc');
+            const comparisonHeadline = document.getElementById('comparison-headline');
+            const comparisonSub = document.getElementById('comparison-sub');
+
+            const unitLabel = document.getElementById('unit-label');
+            const totalCo2El = document.getElementById('total-co2');
+            const farmCo2El = document.getElementById('farm-co2');
+            const truckCo2El = document.getElementById('truck-co2');
+            const barFarm = document.getElementById('bar-farm');
+            const barTruck = document.getElementById('bar-truck');
+            const pctFarm = document.getElementById('pct-farm');
+            const pctTruck = document.getElementById('pct-truck');
+
+            // Precalculate SVG path length for accurate truck positioning & stroke dash
+            const totalPathLength = highwayBg.getTotalLength();
+            highwayProgress.style.strokeDasharray = totalPathLength;
+
+            // Format numbers cleanly for either 1 lb bag or 1 single almond
+            function formatGrams(grams) {
+                if (isSingleAlmond) {
+                    return grams.toFixed(2);
+                }
+                return Math.round(grams).toLocaleString();
+            }
+
+            // Update visual slider fill
+            function updateSliderFill(miles) {
+                const pct = (miles / MAX_MILES) * 100;
+                mileSlider.style.background = `linear-gradient(to right, #f59e0b 0%, #f59e0b ${pct}%, #e2e8f0 ${pct}%, #e2e8f0 100%)`;
+            }
+
+            // Main Render Function
+            function render(miles) {
+                const progress = miles / MAX_MILES;
+
+                // 1. Update Truck & Route Progress on SVG
+                const currentLen = totalPathLength * progress;
+                highwayProgress.style.strokeDashoffset = totalPathLength - currentLen;
+
+                const pt = highwayBg.getPointAtLength(currentLen);
+                truckMarker.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+
+                // Highlight passed checkpoints
+                checkpointNodes.forEach(node => {
+                    const nodeMiles = parseInt(node.getAttribute('data-miles'), 10);
+                    const circle = node.querySelector('circle');
+                    if (miles >= nodeMiles) {
+                        circle.setAttribute('fill', nodeMiles === 0 ? '#1b4332' : '#f59e0b');
+                        circle.setAttribute('stroke', '#ffffff');
+                    } else {
+                        circle.setAttribute('fill', '#ffffff');
+                        circle.setAttribute('stroke', nodeMiles === 2500 ? '#d97706' : '#64748b');
+                    }
+                });
+
+                // 2. Determine Active Stop Narrative
+                let activeStop = STOPS[0];
+                for (let i = STOPS.length - 1; i >= 0; i--) {
+                    if (miles >= STOPS[i].miles) {
+                        activeStop = STOPS[i];
+                        break;
+                    }
+                }
+                stopBadge.textContent = activeStop.badge;
+                milesDisplay.textContent = miles.toLocaleString();
+                stopTitle.textContent = activeStop.title;
+                stopDesc.textContent = activeStop.desc;
+
+                // Update Step Button Label
+                if (miles >= MAX_MILES) {
+                    btnNextLabel.textContent = 'Restart Trip';
+                } else {
+                    btnNextLabel.textContent = 'Drive Step-by-Step';
+                }
+
+                // 3. Calculate CO2e Values
+                const divisor = isSingleAlmond ? ALMONDS_PER_LB : 1;
+                const farmCo2 = FARM_CO2_LB / divisor;
+                const truckCo2 = (TRUCK_CO2_LB_MAX * progress) / divisor;
+                const totalCo2 = farmCo2 + truckCo2;
+
+                unitLabel.textContent = isSingleAlmond ? 'per single almond' : 'per 1 lb bag';
+                totalCo2El.textContent = formatGrams(totalCo2);
+                farmCo2El.textContent = `${formatGrams(farmCo2)} g`;
+                truckCo2El.textContent = `${formatGrams(truckCo2)} g`;
+
+                // 4. Update Stacked Bar Percentages
+                const farmShare = (farmCo2 / totalCo2) * 100;
+                const truckShare = (truckCo2 / totalCo2) * 100;
+                barFarm.style.width = `${farmShare}%`;
+                barTruck.style.width = `${truckShare}%`;
+                pctFarm.textContent = `${Math.round(farmShare)}%`;
+                pctTruck.textContent = `${Math.round(truckShare)}%`;
+
+                // 5. Update Relatable Comparison Badge
+                if (isSingleAlmond) {
+                    const prompts = (totalCo2 / CO2_PER_AI_PROMPT).toFixed(1);
+                    const pctCharge = Math.round((totalCo2 / CO2_PER_PHONE_CHARGE) * 100);
+                    comparisonHeadline.textContent = `≈ ${prompts} AI Chatbot Prompts`;
+                    comparisonSub.textContent = `or ~${pctCharge}% of a smartphone charge`;
+                } else {
+                    const charges = Math.round(totalCo2 / CO2_PER_PHONE_CHARGE);
+                    const prompts = Math.round(totalCo2 / CO2_PER_AI_PROMPT);
+                    comparisonHeadline.textContent = `≈ ${charges.toLocaleString()} Smartphone Charges`;
+                    comparisonSub.textContent = `or ~${prompts.toLocaleString()} AI chatbot prompts`;
+                }
+
+                updateSliderFill(miles);
+            }
+
+            // Event: Slider Input
+            mileSlider.addEventListener('input', () => {
+                render(parseInt(mileSlider.value, 10));
+            });
+
+            // Event: Step-by-Step Button
+            btnNextStop.addEventListener('click', () => {
+                const currentMiles = parseInt(mileSlider.value, 10);
+                if (currentMiles >= MAX_MILES) {
+                    mileSlider.value = 0;
+                    render(0);
+                    return;
+                }
+                // Find next milestone stop
+                const nextStop = STOPS.find(s => s.miles > currentMiles) || STOPS[STOPS.length - 1];
+                mileSlider.value = nextStop.miles;
+                render(nextStop.miles);
+            });
+
+            // Event: Clickable Map Checkpoints
+            checkpointNodes.forEach(node => {
+                node.addEventListener('click', () => {
+                    const targetMiles = parseInt(node.getAttribute('data-miles'), 10);
+                    mileSlider.value = targetMiles;
+                    render(targetMiles);
+                });
+            });
+
+            // Event: Portion Unit Toggle
+            btnUnitLb.addEventListener('click', () => {
+                isSingleAlmond = false;
+                btnUnitLb.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-700 shadow-2xs transition-all cursor-pointer';
+                btnUnitSingle.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-100 hover:text-white transition-all cursor-pointer';
+                render(parseInt(mileSlider.value, 10));
+            });
+
+            btnUnitSingle.addEventListener('click', () => {
+                isSingleAlmond = true;
+                btnUnitSingle.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-700 shadow-2xs transition-all cursor-pointer';
+                btnUnitLb.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-100 hover:text-white transition-all cursor-pointer';
+                render(parseInt(mileSlider.value, 10));
+            });
+
+            // Initial Render
+            render(0);
+        })();
+    </script>
+</body>
+</html>

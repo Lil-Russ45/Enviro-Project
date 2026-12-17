@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script nonce="40ISgAsGRnkeMWUh1belaQ" src="https://mail-attachment.googleusercontent.com/__DLD__14b63a7df51e4158ddb0c45b50db65ada50f5b6778cb0d826f0b337d2465566c/resources/setup.js"></script><script nonce="ZO6FcR4a3ij0vBgDlvTCRw" src="https://mail-attachment.googleusercontent.com/__DLD__14b63a7df51e4158ddb0c45b50db65ada50f5b6778cb0d826f0b337d2465566c/resources/frontend.min.js" server="https://localhost:49162" id="__dld-frontend__" async defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Footprint: Almond vs. AI Query</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts: Inter & Merriweather for editorial journalism aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        almond: {
+                            50: '#f3f7f4',
+                            100: '#e2ece5',
+                            600: '#2d6a4f',
+                            700: '#1b4332',
+                            800: '#122e22',
+                        },
+                        ocean: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                        },
+                        paper: '#faf9f6'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Range Slider Styling for high visual polish and touch usability */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 10px;
+            border-radius: 999px;
+            outline: none;
+            transition: background 0.15s ease-in-out;
+        }
+
+        /* Almond Slider Thumb */
+        input[type="range"].slider-almond::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #1b4332;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+        input[type="range"].slider-almond::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #1b4332;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+        input[type="range"].slider-almond::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        /* AI Slider Thumb */
+        input[type="range"].slider-ai::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #0369a1;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+        input[type="range"].slider-ai::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #0369a1;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+        input[type="range"].slider-ai::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        /* Smooth reveal animation */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-reveal {
+            animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-paper text-slate-800 antialiased selection:bg-ocean-100 selection:text-ocean-800 p-2 sm:p-4 md:p-6">
+
+    <!-- Main Container designed for clean iframe embedding in ArcGIS StoryMaps -->
+    <main class="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        
+        <!-- Editorial Header -->
+        <header class="bg-slate-900 text-white px-6 py-5 sm:px-8 sm:py-6 border-b border-slate-800">
+            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-sky-400 mb-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                </svg>
+                <span>Interactive Footprint Estimator</span>
+            </div>
+            <h1 class="font-serif text-xl sm:text-2xl font-bold leading-snug text-white">
+                How Much Water Does It Really Take?
+            </h1>
+            <p class="text-slate-300 text-sm mt-1.5 leading-relaxed">
+                Slide to estimate the hidden freshwater footprint of growing <strong class="text-emerald-300 font-medium">one California almond</strong> versus running <strong class="text-sky-300 font-medium">one AI prompt</strong>.
+            </p>
+        </header>
+
+        <!-- Guessing Phase Section -->
+        <section id="guess-section" class="p-6 sm:p-8 space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Card 1: Single California Almond -->
+                <div class="bg-almond-50/70 border border-almond-600/20 rounded-xl p-5 flex flex-col justify-between transition-all hover:border-almond-600/40">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-almond-700 bg-almond-100 px-2.5 py-1 rounded-full">
+                                <!-- Inline SVG Almond Icon -->
+                                <svg class="w-3.5 h-3.5 text-almond-700" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C7.5 2 4 7.5 4 13.5C4 18.2 7.5 22 12 22C16.5 22 20 18.2 20 13.5C20 7.5 16.5 2 12 2ZM12 19.5C9.2 19.5 7 16.8 7 13.5C7 9.5 9.4 5.5 12 4.6C14.6 5.5 17 9.5 17 13.5C17 16.8 14.8 19.5 12 19.5Z"/>
+                                </svg>
+                                Agriculture
+                            </span>
+                            <span class="text-xs text-slate-500 font-medium">Unit: Liters (L)</span>
+                        </div>
+                        
+                        <h2 class="text-base font-bold text-slate-900">1 California Almond</h2>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                            Freshwater needed to grow, irrigate, and hull a single almond kernel before shipping east.
+                        </p>
+                    </div>
+
+                    <div class="mt-6">
+                        <div class="flex items-baseline justify-between mb-2">
+                            <div class="text-3xl font-bold text-almond-700 tabular-nums">
+                                <span id="almond-val-display">2.0</span> <span class="text-base font-semibold">L</span>
+                            </div>
+                            <div class="text-xs font-medium text-almond-600 bg-white px-2.5 py-1 rounded-md border border-almond-600/15 tabular-nums">
+                                ≈ <span id="almond-gal-display">0.53</span> gallons
+                            </div>
+                        </div>
+
+                        <label for="almond-slider" class="sr-only">Guess water consumption of one almond in liters</label>
+                        <input 
+                            type="range" 
+                            id="almond-slider" 
+                            class="slider-almond" 
+                            min="0.1" 
+                            max="15.0" 
+                            step="0.1" 
+                            value="2.0"
+                        >
+                        <div class="flex justify-between text-[11px] font-medium text-slate-400 mt-1.5 tabular-nums">
+                            <span>0.1 L</span>
+                            <span>7.5 L</span>
+                            <span>15.0 L</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Single AI Query -->
+                <div class="bg-ocean-50/70 border border-ocean-600/20 rounded-xl p-5 flex flex-col justify-between transition-all hover:border-ocean-600/40">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ocean-800 bg-ocean-100 px-2.5 py-1 rounded-full">
+                                <!-- Inline SVG AI/Server Chip Icon -->
+                                <svg class="w-3.5 h-3.5 text-ocean-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                                    <rect x="9" y="9" width="6" height="6"></rect>
+                                    <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+                                </svg>
+                                Compute &amp; Cooling
+                            </span>
+                            <span class="text-xs text-slate-500 font-medium">Unit: Milliliters (mL)</span>
+                        </div>
+                        
+                        <h2 class="text-base font-bold text-slate-900">1 Conversational AI Query</h2>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                            Direct server cooling tower evaporation plus indirect power-plant water per prompt.
+                        </p>
+                    </div>
+
+                    <div class="mt-6">
+                        <div class="flex items-baseline justify-between mb-2">
+                            <div class="text-3xl font-bold text-ocean-700 tabular-nums">
+                                <span id="ai-val-display">5.0</span> <span class="text-base font-semibold">mL</span>
+                            </div>
+                            <div class="text-xs font-medium text-ocean-700 bg-white px-2.5 py-1 rounded-md border border-ocean-600/15 tabular-nums">
+                                ≈ <span id="ai-equiv-display">1.0 tsp (100 drops)</span>
+                            </div>
+                        </div>
+
+                        <label for="ai-slider" class="sr-only">Guess water consumption of one AI query in milliliters</label>
+                        <input 
+                            type="range" 
+                            id="ai-slider" 
+                            class="slider-ai" 
+                            min="0.1" 
+                            max="50.0" 
+                            step="0.1" 
+                            value="5.0"
+                        >
+                        <div class="flex justify-between text-[11px] font-medium text-slate-400 mt-1.5 tabular-nums">
+                            <span>0.1 mL</span>
+                            <span>25.0 mL</span>
+                            <span>50.0 mL</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Primary CTA Button -->
+            <div class="pt-1 flex justify-center">
+                <button 
+                    id="reveal-btn" 
+                    type="button"
+                    class="w-full sm:w-auto px-8 py-3.5 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-semibold text-sm rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <span>Reveal &amp; Compare Results</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Results & Comparison Section (Hidden Initially) -->
+        <section id="results-section" class="hidden p-6 sm:p-8 bg-slate-50/60 border-t border-slate-200/80 space-y-6">
+            
+            <!-- Side-by-Side Breakdown Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                
+                <!-- Almond Result Card -->
+                <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-xs">
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-almond-700">1 California Almond</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-0.5">Actual: ~6.0 Liters</h3>
+                            <p class="text-xs text-slate-500">≈ 1.59 Gallons (blue irrigation water)</p>
+                        </div>
+                        <span id="almond-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap">
+                            --
+                        </span>
+                    </div>
+
+                    <!-- Visual Comparison Bars -->
+                    <div class="space-y-3 mt-4 pt-3 border-t border-slate-100">
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <span class="text-slate-600">Your Guess</span>
+                                <span id="almond-guess-label" class="font-bold text-slate-800 tabular-nums">2.0 L</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div id="almond-guess-bar" class="h-full bg-slate-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <span class="text-almond-700 font-semibold">Scientific Benchmark</span>
+                                <span class="font-bold text-almond-700 tabular-nums">6.0 L</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-almond-100 rounded-full overflow-hidden">
+                                <div id="almond-actual-bar" class="h-full bg-almond-600 rounded-full transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p id="almond-diff-text" class="text-xs text-slate-600 mt-3 leading-relaxed"></p>
+                </div>
+
+                <!-- AI Query Result Card -->
+                <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-xs">
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-ocean-700">1 AI Query</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-0.5">Actual: ~1.5 mL</h3>
+                            <p class="text-xs text-slate-500">Range: 0.3–5.0 mL (cooling + power)</p>
+                        </div>
+                        <span id="ai-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap">
+                            --
+                        </span>
+                    </div>
+
+                    <!-- Visual Comparison Bars -->
+                    <div class="space-y-3 mt-4 pt-3 border-t border-slate-100">
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <span class="text-slate-600">Your Guess</span>
+                                <span id="ai-guess-label" class="font-bold text-slate-800 tabular-nums">5.0 mL</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div id="ai-guess-bar" class="h-full bg-slate-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <span class="text-ocean-700 font-semibold">Scientific Benchmark</span>
+                                <span class="font-bold text-ocean-700 tabular-nums">1.5 mL</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-ocean-100 rounded-full overflow-hidden">
+                                <div id="ai-actual-bar" class="h-full bg-ocean-600 rounded-full transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p id="ai-diff-text" class="text-xs text-slate-600 mt-3 leading-relaxed"></p>
+                </div>
+
+            </div>
+
+            <!-- Dynamic Scale Comparison Callout -->
+            <div class="bg-white rounded-xl p-5 sm:p-6 border border-slate-200 shadow-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Putting Scale Into Perspective</span>
+                    <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-md">1 L = 1,000 mL</span>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-start md:items-center gap-4">
+                    <div class="flex-1">
+                        <p class="text-base sm:text-lg font-serif font-bold text-slate-900 leading-snug">
+                            1 single almond uses as much water as <span class="text-ocean-700 underline decoration-ocean-300 decoration-2 underline-offset-4">~4,000 AI queries</span>.
+                        </p>
+                        <p id="user-ratio-text" class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                            (Based on your guess, that ratio would have been...)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Visual Dot Matrix Comparison (1 Almond = 100 blocks where each block = 40 AI queries) -->
+                <div class="mt-4 pt-4 border-t border-slate-100">
+                    <div class="flex items-center justify-between text-xs text-slate-600 mb-2">
+                        <span class="flex items-center gap-1.5 font-medium">
+                            <span class="w-3 h-3 rounded-xs bg-almond-600 inline-block"></span>
+                            1 Almond (6,000 mL)
+                        </span>
+                        <span class="flex items-center gap-1.5 font-medium">
+                            <span class="w-2.5 h-2.5 rounded-full bg-ocean-500 inline-block"></span>
+                            Each dot = 40 AI prompts (60 mL)
+                        </span>
+                    </div>
+                    <!-- 100-dot grid representing 4,000 queries inside 1 almond's water budget -->
+                    <div id="dot-matrix" class="grid grid-cols-20 sm:grid-cols-25 gap-1 p-2.5 bg-almond-50/80 border border-almond-600/25 rounded-lg" style="grid-template-columns: repeat(25, minmax(0, 1fr));" aria-label="Visual scale showing 100 dots representing 4,000 AI queries inside 1 almond">
+                        <!-- Dots populated via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Balanced Environmental Science Takeaway -->
+            <div class="bg-slate-900 text-slate-200 rounded-xl p-5 sm:p-6 text-xs sm:text-sm leading-relaxed space-y-2.5">
+                <div class="flex items-center gap-2 text-amber-300 font-bold text-xs uppercase tracking-wider">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <span>Why Both Footprints Matter Locally &amp; Nationally</span>
+                </div>
+                <p>
+                    <strong class="text-white">Context &amp; Geography:</strong> While a single AI prompt uses drops of water compared to an almond, AI runs at a scale of <em>billions</em> of daily queries—concentrating electricity and cooling tower demand in specific watersheds, such as North Carolina's Piedmont river basins.
+                </p>
+                <p class="text-slate-300">
+                    Meanwhile, ~80% of the world's almonds grow in California's drought-prone Central Valley (with total rain + irrigation footprints reaching ~12 L per nut) before traveling 2,500+ miles by diesel freight to North Carolina grocery shelves. Both systems illustrate how everyday digital and dietary habits rely on distant or localized freshwater limits.
+                </p>
+            </div>
+
+            <!-- Reset Button -->
+            <div class="flex justify-center pt-1">
+                <button 
+                    id="reset-btn" 
+                    type="button"
+                    class="px-6 py-2.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold text-xs sm:text-sm rounded-xl transition-colors flex items-center gap-2 cursor-pointer shadow-2xs"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    <span>Try Again</span>
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        (function() {
+            // Scientific Benchmarks
+            const ACTUAL_ALMOND_L = 6.0; // ~6.0 Liters direct blue irrigation water (~1.59 gal)
+            const ACTUAL_AI_ML = 1.5;    // ~1.5 mL combined direct cooling + indirect power water
+
+            // DOM Elements
+            const almondSlider = document.getElementById('almond-slider');
+            const aiSlider = document.getElementById('ai-slider');
+            const almondValDisplay = document.getElementById('almond-val-display');
+            const almondGalDisplay = document.getElementById('almond-gal-display');
+            const aiValDisplay = document.getElementById('ai-val-display');
+            const aiEquivDisplay = document.getElementById('ai-equiv-display');
+
+            const revealBtn = document.getElementById('reveal-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const guessSection = document.getElementById('guess-section');
+            const resultsSection = document.getElementById('results-section');
+
+            // Result Elements
+            const almondBadge = document.getElementById('almond-badge');
+            const almondGuessLabel = document.getElementById('almond-guess-label');
+            const almondGuessBar = document.getElementById('almond-guess-bar');
+            const almondActualBar = document.getElementById('almond-actual-bar');
+            const almondDiffText = document.getElementById('almond-diff-text');
+
+            const aiBadge = document.getElementById('ai-badge');
+            const aiGuessLabel = document.getElementById('ai-guess-label');
+            const aiGuessBar = document.getElementById('ai-guess-bar');
+            const aiActualBar = document.getElementById('ai-actual-bar');
+            const aiDiffText = document.getElementById('ai-diff-text');
+
+            const userRatioText = document.getElementById('user-ratio-text');
+            const dotMatrix = document.getElementById('dot-matrix');
+
+            // Helper: Update slider track fill gradient dynamically
+            function updateSliderBackground(slider, fillColor, trackColor) {
+                const min = parseFloat(slider.min);
+                const max = parseFloat(slider.max);
+                const val = parseFloat(slider.value);
+                const percentage = ((val - min) / (max - min)) * 100;
+                slider.style.background = `linear-gradient(to right, ${fillColor} 0%, ${fillColor} ${percentage}%, ${trackColor} ${percentage}%, ${trackColor} 100%)`;
+            }
+
+            // Update Almond Slider UI
+            function handleAlmondInput() {
+                const liters = parseFloat(almondSlider.value);
+                const gallons = (liters * 0.264172).toFixed(2);
+                almondValDisplay.textContent = liters.toFixed(1);
+                almondGalDisplay.textContent = gallons;
+                updateSliderBackground(almondSlider, '#2d6a4f', '#d8e6dd');
+            }
+
+            // Update AI Slider UI
+            function handleAiInput() {
+                const ml = parseFloat(aiSlider.value);
+                aiValDisplay.textContent = ml.toFixed(1);
+
+                // Convert mL to teaspoons (1 tsp ≈ 4.93 mL) and drops (1 mL ≈ 20 drops)
+                const drops = Math.round(ml * 20);
+                if (ml < 1.2) {
+                    aiEquivDisplay.textContent = `~${drops} drops`;
+                } else {
+                    const tsp = (ml / 4.92892).toFixed(1);
+                    aiEquivDisplay.textContent = `~${tsp} tsp (${drops} drops)`;
+                }
+                updateSliderBackground(aiSlider, '#0284c7', '#d7ebfa');
+            }
+
+            // Helper: Generate color-coded accuracy badge and feedback message
+            function evaluateGuess(guess, actual, unit) {
+                const diff = guess - actual;
+                const absDiff = Math.abs(diff);
+                const percentOff = Math.round((absDiff / actual) * 100);
+                const accuracy = Math.max(0, 100 - percentOff);
+
+                let badgeText = '';
+                let badgeClasses = '';
+                let directionText = '';
+
+                if (absDiff <= actual * 0.15) {
+                    badgeText = `Spot On! (${accuracy}% close)`;
+                    badgeClasses = 'bg-emerald-100 text-emerald-800 border border-emerald-200';
+                } else if (absDiff <= actual * 0.45) {
+                    badgeText = `Close (${accuracy}% accuracy)`;
+                    badgeClasses = 'bg-amber-100 text-amber-800 border border-amber-200';
+                } else {
+                    badgeText = diff > 0 ? 'Overestimated' : 'Underestimated';
+                    badgeClasses = 'bg-rose-100 text-rose-800 border border-rose-200';
+                }
+
+                if (absDiff < 0.05) {
+                    directionText = `You nailed the exact scientific estimate of ${actual.toFixed(1)} ${unit}!`;
+                } else if (diff > 0) {
+                    const factor = (guess / actual).toFixed(1);
+                    directionText = `Your guess (${guess.toFixed(1)} ${unit}) was ${absDiff.toFixed(1)} ${unit} higher (${factor}× the benchmark).`;
+                } else {
+                    const factor = (actual / guess).toFixed(1);
+                    directionText = `Your guess (${guess.toFixed(1)} ${unit}) was ${absDiff.toFixed(1)} ${unit} lower (actual is ${factor}× your guess).`;
+                }
+
+                return { badgeText, badgeClasses, directionText };
+            }
+
+            // Build 100-dot visual grid representing 4,000 queries inside 1 almond
+            function renderDotMatrix() {
+                dotMatrix.innerHTML = '';
+                for (let i = 0; i < 100; i++) {
+                    const dot = document.createElement('div');
+                    dot.className = 'w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-ocean-500 mx-auto transition-transform hover:scale-125';
+                    dot.title = `Dot ${i + 1} of 100 (= 40 AI queries / 60 mL)`;
+                    dotMatrix.appendChild(dot);
+                }
+            }
+
+            // Reveal Results Handler
+            function showResults() {
+                const userAlmond = parseFloat(almondSlider.value);
+                const userAi = parseFloat(aiSlider.value);
+
+                // Evaluate Almond
+                const almondEval = evaluateGuess(userAlmond, ACTUAL_ALMOND_L, 'L');
+                almondBadge.textContent = almondEval.badgeText;
+                almondBadge.className = `px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap ${almondEval.badgeClasses}`;
+                almondGuessLabel.textContent = `${userAlmond.toFixed(1)} L`;
+                almondDiffText.textContent = almondEval.directionText;
+
+                // Evaluate AI
+                const aiEval = evaluateGuess(userAi, ACTUAL_AI_ML, 'mL');
+                aiBadge.textContent = aiEval.badgeText;
+                aiBadge.className = `px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap ${aiEval.badgeClasses}`;
+                aiGuessLabel.textContent = `${userAi.toFixed(1)} mL`;
+                aiDiffText.textContent = aiEval.directionText;
+
+                // Calculate user's implied ratio vs actual ratio
+                const userRatio = Math.round((userAlmond * 1000) / userAi);
+                userRatioText.innerHTML = `Based on your estimates (${userAlmond.toFixed(1)} L vs. ${userAi.toFixed(1)} mL), you predicted 1 almond equaled <strong>${userRatio.toLocaleString()} AI queries</strong>. In reality, depending on data center cooling efficiency and local grid energy sources, 1 almond equals roughly <strong>1,200 to 20,000 prompts</strong>.`;
+
+                // Render visual dot grid
+                renderDotMatrix();
+
+                // Show results panel
+                resultsSection.classList.remove('hidden');
+                resultsSection.classList.add('animate-reveal');
+
+                // Disable sliders while viewing results so comparison stays locked until reset
+                almondSlider.disabled = true;
+                aiSlider.disabled = true;
+                almondSlider.classList.add('opacity-60', 'cursor-not-allowed');
+                aiSlider.classList.add('opacity-60', 'cursor-not-allowed');
+                revealBtn.classList.add('hidden');
+
+                // Animate comparison bars on next frame
+                requestAnimationFrame(() => {
+                    const maxAlmondScale = Math.max(userAlmond, ACTUAL_ALMOND_L, 10);
+                    almondGuessBar.style.width = `${Math.min(100, (userAlmond / maxAlmondScale) * 100)}%`;
+                    almondActualBar.style.width = `${Math.min(100, (ACTUAL_ALMOND_L / maxAlmondScale) * 100)}%`;
+
+                    const maxAiScale = Math.max(userAi, ACTUAL_AI_ML, 10);
+                    aiGuessBar.style.width = `${Math.min(100, (userAi / maxAiScale) * 100)}%`;
+                    aiActualBar.style.width = `${Math.min(100, (ACTUAL_AI_ML / maxAiScale) * 100)}%`;
+                });
+
+                // Smooth scroll inside iframe if needed
+                resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            // Reset Handler
+            function resetGame() {
+                resultsSection.classList.add('hidden');
+                resultsSection.classList.remove('animate-reveal');
+
+                almondSlider.disabled = false;
+                aiSlider.disabled = false;
+                almondSlider.classList.remove('opacity-60', 'cursor-not-allowed');
+                aiSlider.classList.remove('opacity-60', 'cursor-not-allowed');
+                revealBtn.classList.remove('hidden');
+
+                // Reset bar widths for next animation
+                almondGuessBar.style.width = '0%';
+                almondActualBar.style.width = '0%';
+                aiGuessBar.style.width = '0%';
+                aiActualBar.style.width = '0%';
+
+                guessSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            // Event Listeners
+            almondSlider.addEventListener('input', handleAlmondInput);
+            aiSlider.addEventListener('input', handleAiInput);
+            revealBtn.addEventListener('click', showResults);
+            resetBtn.addEventListener('click', resetGame);
+
+            // Initialize slider states on load
+            handleAlmondInput();
+            handleAiInput();
+        })();
+    </script>
+</body>
+</html>
