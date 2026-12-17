@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script nonce="hfQAjoVK1PThiNzZKfS6Yg" src="https://mail-attachment.googleusercontent.com/__DLD__14b63a7df51e4158ddb0c45b50db65ada50f5b6778cb0d826f0b337d2465566c/resources/setup.js"></script><script nonce="DB4ozZGOfeurYiiaI6bQnA" src="https://mail-attachment.googleusercontent.com/__DLD__14b63a7df51e4158ddb0c45b50db65ada50f5b6778cb0d826f0b337d2465566c/resources/frontend.min.js" server="https://localhost:49162" id="__dld-frontend__" async defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Almonds vs. AI: The Complete Showdown</title>
+  <style>
+    /* Emerald & Forest Green Design System */
+    :root {
+      --bg: #ecfdf5;
+      --surface: #ffffff;
+      --surface-soft: #f0fdf4;
+      --mint: #d1fae5;
+      --mint-border: #a7f3d0;
+      --emerald-bright: #10b981;
+      --emerald-mid: #047857;
+      --forest: #064e3b;
+      --forest-deep: #022c22;
+      --text: #064e3b;
+      --muted: #3f6255;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 10px 28px rgba(6, 78, 59, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .showdown-shell {
+      width: 100%;
+      max-width: 880px;
+      background: var(--surface);
+      border: 1px solid var(--mint-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 26px;
+    }
+
+    /* Header */
+    .header {
+      border-bottom: 1px solid var(--mint);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--mint);
+      color: var(--forest);
+      border: 1px solid var(--mint-border);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      color: var(--forest);
+      line-height: 1.2;
+    }
+
+    .lead {
+      margin-top: 6px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      max-width: 660px;
+    }
+
+    .quick-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--mint-border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    .stat-chip span {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Section Headings */
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Category Filter Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      background: var(--surface-soft);
+      border: 1px solid var(--mint-border);
+      padding: 8px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--emerald-mid);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--mint);
+      color: var(--forest);
+    }
+
+    .tab-btn.active {
+      background: var(--forest);
+      color: #ffffff;
+      border-color: var(--forest);
+      box-shadow: 0 2px 6px rgba(6, 78, 59, 0.2);
+    }
+
+    /* Comparison Matrix Cards */
+    .matrix-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .matrix-row {
+      background: var(--surface-soft);
+      border: 1px solid var(--mint-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .matrix-row:hover {
+      border-color: var(--emerald-bright);
+    }
+
+    .row-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .row-category {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--forest);
+    }
+
+    .row-verdict {
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--mint);
+      color: var(--forest);
+      border: 1px solid var(--mint-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .row-columns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .row-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .col-card {
+      background: var(--surface);
+      border: 1px solid var(--mint-border);
+      border-radius: var(--radius-sm);
+      padding: 13px;
+    }
+
+    .col-card.almond-col {
+      border-left: 4px solid var(--forest);
+    }
+
+    .col-card.ai-col {
+      border-left: 4px solid var(--emerald-bright);
+    }
+
+    .col-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--emerald-mid);
+      margin-bottom: 4px;
+    }
+
+    .col-metric {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--forest);
+      margin-bottom: 5px;
+    }
+
+    .col-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Scale & Trade-off Simulator */
+    .sim-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--mint-border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .preset-btn {
+      background: var(--surface);
+      border: 1px solid var(--mint-border);
+      color: var(--forest);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      background: var(--mint);
+    }
+
+    .preset-btn.active {
+      background: var(--emerald-mid);
+      color: #ffffff;
+      border-color: var(--emerald-mid);
+    }
+
+    .slider-panel {
+      background: var(--surface);
+      border: 1px solid var(--mint-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--emerald-mid);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sim-card {
+      background: var(--surface);
+      border: 1px solid var(--mint-border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .sim-card-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--emerald-mid);
+      margin-bottom: 8px;
+    }
+
+    .sim-stat-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--mint);
+    }
+
+    .sim-stat-line:last-child {
+      border-bottom: none;
+    }
+
+    .sim-stat-line strong {
+      color: var(--forest);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Visual Comparison Bars */
+    .bars-panel {
+      background: var(--surface);
+      border: 1px solid var(--mint-border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .bar-group {
+      margin-bottom: 12px;
+    }
+
+    .bar-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      height: 12px;
+      background: var(--mint);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .bar-fill-almond {
+      height: 100%;
+      background: var(--forest);
+      transition: width 0.2s ease;
+    }
+
+    .bar-fill-ai {
+      height: 100%;
+      background: var(--emerald-bright);
+      transition: width 0.2s ease;
+    }
+
+    /* Synthesis Banner */
+    .synthesis-banner {
+      background: linear-gradient(135deg, var(--forest) 0%, var(--emerald-mid) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .synthesis-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .synthesis-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .synthesis-text {
+      font-size: 0.88rem;
+      color: #ecfdf5;
+      line-height: 1.55;
+    }
+
+    .sources-note {
+      margin-top: 14px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="showdown-shell">
+    <header class="header">
+      <div>
+        <span class="eyebrow">Environmental Science Conclusion</span>
+        <h1>Almonds vs. AI: The Complete Showdown</h1>
+        <p class="lead">
+          Comparing California almond production and 2,500-mile freight to North Carolina against generative AI data centers across water, carbon, cost, drought, and everyday need.
+        </p>
+      </div>
+      <div class="quick-badges">
+        <div class="stat-chip">
+          <span>Water Ratio (1:1)</span>
+          1 Almond ≈ 4,200 AI Queries
+        </div>
+        <div class="stat-chip">
+          <span>Unit Carbon (1:1)</span>
+          ~4.0 g vs. ~3.0 g CO₂e
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: Interactive Multi-Category Matrix -->
+    <section aria-label="Multi-category comparison matrix">
+      <div class="section-top">
+        <h2 class="section-title">1. Multi-Category Comparison Matrix</h2>
+        <span class="section-note">Click a topic tab to filter or view all six dimensions</span>
+      </div>
+
+      <div class="tabs-bar" role="tablist" id="categoryTabs">
+        <button class="tab-btn active" data-cat="all" onclick="selectCategory('all')">All 6 Categories</button>
+        <button class="tab-btn" data-cat="water" onclick="selectCategory('water')">Water &amp; Scarcity</button>
+        <button class="tab-btn" data-cat="carbon" onclick="selectCategory('carbon')">CO₂ Emissions</button>
+        <button class="tab-btn" data-cat="cost" onclick="selectCategory('cost')">Cost &amp; Pricing</button>
+        <button class="tab-btn" data-cat="drought" onclick="selectCategory('drought')">Drought Exposure</button>
+        <button class="tab-btn" data-cat="need" onclick="selectCategory('need')">Consumer Need</button>
+        <button class="tab-btn" data-cat="local" onclick="selectCategory('local')">Ecosystem &amp; Grid</button>
+      </div>
+
+      <div class="matrix-list" id="matrixList"></div>
+    </section>
+
+    <!-- Section 2: Interactive Scale & Trade-off Simulator -->
+    <section class="sim-box" aria-label="Scale and trade-off simulator">
+      <div class="section-top" style="margin-bottom: 4px;">
+        <h2 class="section-title">2. Scale &amp; Trade-off Simulator</h2>
+        <span class="section-note">Compare concrete batch sizes side-by-side</span>
+      </div>
+
+      <div class="presets-row">
+        <button class="preset-btn active" id="preset-1" onclick="applyPreset(0)">1 Almond vs. 100 AI Queries</button>
+        <button class="preset-btn" id="preset-2" onclick="applyPreset(1)">1 lb Bag vs. 10,000 AI Queries</button>
+        <button class="preset-btn" id="preset-3" onclick="applyPreset(2)">Full 44,000 lb Truck vs. 10M AI Queries</button>
+      </div>
+
+      <div class="slider-panel">
+        <div class="slider-top">
+          <span>Fine-Tune Almond Volume (Logarithmic Scale)</span>
+          <span id="simAlmondCountLabel">1 almond</span>
+        </div>
+        <input type="range" id="almondSlider" min="0" max="16632000" step="1" value="1" />
+        <div class="slider-top" style="margin-top: 10px;">
+          <span>Fine-Tune AI Query Volume</span>
+          <span id="simAiCountLabel">100 AI queries</span>
+        </div>
+        <input type="range" id="aiSlider" min="1" max="20000000" step="1" value="100" />
+      </div>
+
+      <div class="sim-grid">
+        <div class="sim-card">
+          <div class="sim-card-title">California Almonds (Fresno → NC)</div>
+          <div class="sim-stat-line">
+            <span>Quantity</span>
+            <strong id="outAlmondQty">1 almond</strong>
+          </div>
+          <div class="sim-stat-line">
+            <span>Virtual Water Footprint</span>
+            <strong id="outAlmondWater">1.10 gal (4.20 L)</strong>
+          </div>
+          <div class="sim-stat-line">
+            <span>Est. Water Cost (@ ~$0.0001/gal)</span>
+            <strong id="outAlmondWaterCost">$0.0001</strong>
+          </div>
+          <div class="sim-stat-line">
+            <span>Carbon Footprint (Farm + 2,500-mi Truck)</span>
+            <strong id="outAlmondCarbon">4.00 g CO₂e</strong>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-card-title">Generative AI Queries (Data Center)</div>
+          <div class="sim-stat-line">
+            <span>Quantity</span>
+            <strong id="outAiQty">100 queries</strong>
+          </div>
+          <div class="sim-stat-line">
+            <span>Cooling Water Footprint</span>
+            <strong id="outAiWater">0.03 gal (0.10 L)</strong>
+          </div>
+          <div class="sim-stat-line">
+            <span>Est. Water Cost (@ ~$0.0022/gal)</span>
+            <strong id="outAiWaterCost">$0.0001</strong>
+          </div>
+          <div class="sim-stat-line">
+            <span>Carbon Footprint (Inference)</span>
+            <strong id="outAiCarbon">300.0 g CO₂e</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="bars-panel">
+        <div class="bar-group">
+          <div class="bar-meta">
+            <span>Water Share (Almonds vs. AI in Current View)</span>
+            <span id="waterShareLabel">98% Almonds · 2% AI</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill-almond" id="waterBarAlmond" style="width: 98%;"></div>
+            <div class="bar-fill-ai" id="waterBarAi" style="width: 2%;"></div>
+          </div>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-meta">
+            <span>Carbon Share (Almonds vs. AI in Current View)</span>
+            <span id="carbonShareLabel">1% Almonds · 99% AI</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill-almond" id="carbonBarAlmond" style="width: 1%;"></div>
+            <div class="bar-fill-ai" id="carbonBarAi" style="width: 99%;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Synthesis Takeaway Banner -->
+    <section class="synthesis-banner" aria-label="Key takeaway synthesis">
+      <span class="synthesis-tag">Bottom-Line Synthesis</span>
+      <h2 class="synthesis-title">Why Context—Scarcity, Local Supply, and Scale—Outweighs a Single Ratio</h2>
+      <p class="synthesis-text">
+        Using a ~1 mL (0.001 L) baseline per standard AI text query, a single ~4.2 L (~1.1 gal) almond takes roughly <strong>4,200 times</strong> as much water as one prompt (and even under a higher ~25 mL/query estimate, it equals about 168 queries). Yet unit ratios only tell part of the story: almonds nourish bodies and draw from overdrawn Central Valley aquifers at low agricultural water rates (~$0.0001/gal), while AI inference scales into billions of daily requests that pull higher-cost municipal water (~$0.0022/gal) and continuous electricity—even in East Coast states like North Carolina during drought stretches. Real sustainability depends on <em>where</em> water is drawn, <em>how</em> power is generated, and <em>how much</em> total volume we demand.
+      </p>
+    </section>
+
+    <footer class="sources-note">
+      <strong>Reference Benchmarks:</strong> Almond water ≈ 4.2 L (~1.1 gal) per kernel (Fulton et al., 2019); farming + 2,500-mile Fresno-to-NC shipping ≈ 4.0 g CO₂e/almond (~60.6 metric tons total per 44,000 lb / ~16.63M-almond truckload). This comparison uses a ~1 mL (0.001 L) per-query baseline for AI cooling water, yielding ~4,200 AI queries per single ~4.2 L almond (4,200 mL ÷ 1 mL), while a ~25 mL/query estimate (Li et al., 2023, depending on climate, cooling system, and task intensity) yields roughly ~168 queries per almond; standard LLM text prompt carbon ≈ 3.0 g CO₂e (Luccioni et al., 2023). Wholesale water pricing benchmarks: ~$36/acre-foot (~$0.0001/gal) CA ag vs. ~$722/acre-foot (~$0.0022/gal) municipal.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // Scientific & economic baseline constants
+      const ALMOND_WATER_L = 4.2;          // liters per almond
+      const LITERS_PER_GAL = 3.78541;
+      const ALMOND_WATER_GAL = ALMOND_WATER_L / LITERS_PER_GAL; // ~1.1095 gal
+      const ALMOND_CARBON_G = 4.0;         // ~3.39g farm + ~0.61g 2,500-mi freight share
+      const ALMOND_WATER_COST_PER_GAL = 0.0001; // ~$36/acre-ft
+
+      const AI_WATER_L = 0.001;          // 1 mL (0.001 L) per query baseline (~4,200 queries per 4.2 L almond)
+      const AI_WATER_GAL = AI_WATER_L / LITERS_PER_GAL; // ~0.000264 gal
+      const AI_CARBON_G = 3.0;             // ~3.0g CO2e per standard LLM prompt
+      const AI_WATER_COST_PER_GAL = 0.0022; // ~$722/acre-ft municipal benchmark
+
+      const TRUCK_ALMONDS = 44000 * 378;   // 16,632,000 almonds per 44,000 lb truckload
+
+      // Matrix categories data
+      const categoriesData = [
+        {
+          id: "water",
+          title: "Water Footprint & Scarcity",
+          verdict: "1 Almond ≈ 4,200 AI Queries (at 1 mL/query)",
+          almondMetric: "~4.2 L (~1.1 gal) per almond",
+          almondDesc: "Irrigated in California's San Joaquin / Central Valley using surface water and pumped groundwater; a 44,000 lb truckload represents ~18.45 million gallons of virtual water.",
+          aiMetric: "~1 mL (~0.00026 gal) per query baseline",
+          aiDesc: "At ~1 mL per prompt, 1 almond equals ~4,200 AI queries (or ~168 queries under a ~25 mL/query estimate). Data center water use depends on cooling design, climate, and grid power, while billions of daily prompts add up over time."
+        },
+        {
+          id: "carbon",
+          title: "Carbon Emissions (CO₂e)",
+          verdict: "Close per unit (~4.0 g vs. ~3.0 g)",
+          almondMetric: "~4.0 g CO₂e per almond (~60.6 t / truck)",
+          almondDesc: "Includes ~3.39 g from orchard management, irrigation pumping, and hulling plus ~0.61 g from 2,500-mile diesel freight from Fresno, CA to North Carolina.",
+          aiMetric: "~3.0 g CO₂e per standard prompt",
+          aiDesc: "Driven by electricity generation powering GPUs and cooling systems. Heavy reasoning, long contexts, or media generation can push individual requests higher."
+        },
+        {
+          id: "cost",
+          title: "Cost to Maintain & Water Pricing",
+          verdict: "Municipal cooling water costs ~20× more/gal",
+          almondMetric: "~$0.0001/gal water · Year-round grove care",
+          almondDesc: "CA agricultural water districts average ~$36/acre-foot (~$0.0001/gal), while growers fund trees, bee pollination, pruning, irrigation, harvest, and long-haul freight.",
+          aiMetric: "~$0.0022/gal municipal · Continuous ops",
+          aiDesc: "Municipal water averages ~$722/acre-foot (~$0.0022/gal), alongside high-cost server hardware replacements, grid power bills, chillers, and 24/7 facility maintenance."
+        },
+        {
+          id: "drought",
+          title: "Drought & Water-Stress Exposure",
+          verdict: "Both face stress—in different regions",
+          almondMetric: "Extremely High stress (>80% withdrawal)",
+          almondDesc: "Central Valley basins face chronic groundwater overdraft and multi-year droughts, making every gallon drawn from depleted aquifers ecologically consequential.",
+          aiMetric: "~1/3 of U.S. sites in high/extreme stress",
+          aiDesc: "Even in wetter East Coast states like North Carolina and Virginia, recurring county drought conditions mean data center cooling competes with local water reserves."
+        },
+        {
+          id: "need",
+          title: "Consumer Need & Everyday Role",
+          verdict: "Essential nutrition vs. flexible digital utility",
+          almondMetric: "Food calories, protein & healthy fats",
+          almondDesc: "Provides tangible dietary nutrition and snack/ingredient utility, requiring physical cold/dry storage and cross-country transport to reach NC consumers.",
+          aiMetric: "On-demand research, coding & productivity",
+          almondDesc: "Delivers instant digital answers and drafting across billions of interactions, where convenience makes over-querying easy if users treat prompts as costless."
+        },
+        {
+          id: "local",
+          title: "Local Ecosystem & Infrastructure Impact",
+          verdict: "Aquifers & highways vs. local grid & pipes",
+          almondMetric: "Groundwater overdraft, subsidence & diesel",
+          almondDesc: "Heavy groundwater pumping can cause land subsidence and stress aquatic habitats, while 2,500-mile semi-trucks add highway emissions along corridors like I-40.",
+          aiMetric: "Grid peak load, substations & water draw",
+          almondDesc: "Concentrated server campuses can strain regional power transmission, require new generation or substations, and evaporate municipal water locally rather than returning it."
+        }
+      ];
+
+      // Preset scenarios for the simulator
+      const presets = [
+        { almonds: 1, ai: 100 },
+        { almonds: 378, ai: 10000 }, // 1 lb bag (~378 almonds)
+        { almonds: TRUCK_ALMONDS, ai: 10000000 } // Full 44,000 lb truck vs. 10M queries
+      ];
+
+      let activeCategory = "all";
+      const almondSlider = document.getElementById("almondSlider");
+      const aiSlider = document.getElementById("aiSlider");
+
+      // Render matrix rows based on selected category filter
+      window.selectCategory = function (catId) {
+        activeCategory = catId;
+        const buttons = document.querySelectorAll("#categoryTabs .tab-btn");
+        buttons.forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-cat") === catId);
+        });
+        renderMatrix();
+      };
+
+      function renderMatrix() {
+        const container = document.getElementById("matrixList");
+        const filtered = activeCategory === "all"
+          ? categoriesData
+          : categoriesData.filter(item => item.id === activeCategory);
+
+        container.innerHTML = filtered.map(item => `
+          <article class="matrix-row">
+            <div class="row-header">
+              <h3 class="row-category">${item.title}</h3>
+              <span class="row-verdict">${item.verdict}</span>
+            </div>
+            <div class="row-columns">
+              <div class="col-card almond-col">
+                <div class="col-label">California Almonds → NC</div>
+                <div class="col-metric">${item.almondMetric}</div>
+                <p class="col-desc">${item.almondDesc}</p>
+              </div>
+              <div class="col-card ai-col">
+                <div class="col-label">AI Data Centers &amp; Queries</div>
+                <div class="col-metric">${item.aiMetric}</div>
+                <p class="col-desc">${item.aiDesc}</p>
+              </div>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      // Apply one of the three comparison presets
+      window.applyPreset = function (index) {
+        const preset = presets[index];
+        if (!preset) return;
+        almondSlider.value = preset.almonds;
+        aiSlider.value = preset.ai;
+        setActivePresetButton(index);
+        updateSimulator();
+      };
+
+      function setActivePresetButton(index) {
+        [0, 1, 2].forEach(i => {
+          const el = document.getElementById("preset-" + (i + 1));
+          if (el) el.classList.toggle("active", i === index);
+        });
+      }
+
+      function formatCount(n, singular, plural) {
+        if (n >= 1000000) return (n / 1000000).toFixed(2) + " million " + plural;
+        if (n >= 1000) return Math.round(n).toLocaleString() + " " + plural;
+        return n.toLocaleString() + " " + (n === 1 ? singular : plural);
+      }
+
+      function formatGallonsAndLiters(gal) {
+        const liters = gal * LITERS_PER_GAL;
+        if (gal >= 1000000) {
+          return `${(gal / 1000000).toFixed(2)}M gal (${(liters / 1000000).toFixed(2)}M L)`;
+        }
+        if (gal >= 1000) {
+          return `${Math.round(gal).toLocaleString()} gal (${Math.round(liters).toLocaleString()} L)`;
+        }
+        return `${gal.toFixed(2)} gal (${liters.toFixed(2)} L)`;
+      }
+
+      function formatCarbon(grams) {
+        if (grams >= 1000000) {
+          return `${(grams / 1000000).toFixed(2)} metric tons CO₂e`;
+        }
+        if (grams >= 1000) {
+          return `${(grams / 1000).toFixed(2)} kg CO₂e`;
+        }
+        return `${grams.toFixed(1)} g CO₂e`;
+      }
+
+      function formatCurrency(amount) {
+        if (amount >= 1000) return "$" + amount.toLocaleString(undefined, { maximumFractionDigits: 0 });
+        if (amount >= 1) return "$" + amount.toFixed(2);
+        if (amount >= 0.01) return "$" + amount.toFixed(2);
+        return "$" + amount.toFixed(4);
+      }
+
+      // Recalculate simulator outputs and visual bars
+      function updateSimulator() {
+        try {
+          const almonds = Math.max(0, parseInt(almondSlider.value, 10) || 0);
+          const queries = Math.max(1, parseInt(aiSlider.value, 10) || 1);
+
+          document.getElementById("simAlmondCountLabel").textContent = formatCount(almonds, "almond", "almonds");
+          document.getElementById("simAiCountLabel").textContent = formatCount(queries, "AI query", "AI queries");
+
+          const almondWaterGal = almonds * ALMOND_WATER_GAL;
+          const aiWaterGal = queries * AI_WATER_GAL;
+
+          const almondWaterCost = almondWaterGal * ALMOND_WATER_COST_PER_GAL;
+          const aiWaterCost = aiWaterGal * AI_WATER_COST_PER_GAL;
+
+          const almondCarbonG = almonds * ALMOND_CARBON_G;
+          const aiCarbonG = queries * AI_CARBON_G;
+
+          document.getElementById("outAlmondQty").textContent = formatCount(almonds, "almond", "almonds");
+          document.getElementById("outAlmondWater").textContent = formatGallonsAndLiters(almondWaterGal);
+          document.getElementById("outAlmondWaterCost").textContent = formatCurrency(almondWaterCost);
+          document.getElementById("outAlmondCarbon").textContent = formatCarbon(almondCarbonG);
+
+          document.getElementById("outAiQty").textContent = formatCount(queries, "query", "queries");
+          document.getElementById("outAiWater").textContent = formatGallonsAndLiters(aiWaterGal);
+          document.getElementById("outAiWaterCost").textContent = formatCurrency(aiWaterCost);
+          document.getElementById("outAiCarbon").textContent = formatCarbon(aiCarbonG);
+
+          // Water share bar
+          const totalWater = almondWaterGal + aiWaterGal;
+          const almondWaterPct = totalWater > 0 ? Math.round((almondWaterGal / totalWater) * 100) : 50;
+          const aiWaterPct = 100 - almondWaterPct;
+          document.getElementById("waterBarAlmond").style.width = almondWaterPct + "%";
+          document.getElementById("waterBarAi").style.width = aiWaterPct + "%";
+          document.getElementById("waterShareLabel").textContent = `${almondWaterPct}% Almonds · ${aiWaterPct}% AI`;
+
+          // Carbon share bar
+          const totalCarbon = almondCarbonG + aiCarbonG;
+          const almondCarbonPct = totalCarbon > 0 ? Math.round((almondCarbonG / totalCarbon) * 100) : 50;
+          const aiCarbonPct = 100 - almondCarbonPct;
+          document.getElementById("carbonBarAlmond").style.width = almondCarbonPct + "%";
+          document.getElementById("carbonBarAi").style.width = aiCarbonPct + "%";
+          document.getElementById("carbonShareLabel").textContent = `${almondCarbonPct}% Almonds · ${aiCarbonPct}% AI`;
+        } catch (err) {
+          console.error("Failed to update simulator:", err);
+        }
+      }
+
+      almondSlider.addEventListener("input", () => {
+        setActivePresetButton(-1);
+        updateSimulator();
+      });
+
+      aiSlider.addEventListener("input", () => {
+        setActivePresetButton(-1);
+        updateSimulator();
+      });
+
+      // Initial render
+      renderMatrix();
+      updateSimulator();
+    })();
+  </script>
+</body>
+</html>
